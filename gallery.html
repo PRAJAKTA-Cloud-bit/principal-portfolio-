@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Photo Gallery | The Educator's Legacy</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="brand" href="index.html">
+                <span class="brand-mark">EL</span>
+                <span>
+                    <span class="brand-name">The Educator's Legacy</span>
+                    <span class="brand-sub">Personal Portfolio</span>
+                </span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="education.html">Education</a>
+                <a href="journey.html">Journey</a>
+                <a href="achievements.html">Achievements</a>
+                <a href="vision.html">Vision</a>
+                <a href="initiatives.html">Initiatives</a>
+                <a href="gallery.html" class="active">Photo Gallery</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <span class="eyebrow">A Visual Journey</span>
+                <h1>Moments, Memories & Milestones.</h1>
+                <p>
+                    A collection of professional moments, educational events
+                    and milestones in the journey of leadership.
+                </p>
+            </div>
+        </section>
+
+        <section class="photo-gallery-section">
+            <div class="container">
+
+                <div class="gallery-intro">
+                    <span class="eyebrow">The Collection</span>
+                    <h2>Explore the Gallery</h2>
+                    <p>
+                        Browse photographs by category. Select any image
+                        to view it in a larger preview.
+                    </p>
+                </div>
+
+                <!-- Gallery category navigation -->
+                <div class="gallery-filter" role="group" aria-label="Filter photographs">
+
+                    <button class="gallery-filter-btn active" type="button" data-filter="all">All Moments</button>
+
+                    <button class="gallery-filter-btn" type="button" data-filter="portrait">Portraits</button>
+
+                    <button class="gallery-filter-btn" type="button" data-filter="events">Events</button>
+
+                    <button class="gallery-filter-btn" type="button" data-filter="awards">Awards</button>
+
+                    <button class="gallery-filter-btn" type="button" data-filter="academic">Academic</button>
+
+                    <button class="gallery-filter-btn" type="button" data-filter="community">Community</button>
+                </div>
+
+                <!-- Add your photographs inside each gallery card -->
+                <div class="photo-gallery-grid">
+
+                    <button class="photo-card" type="button" data-category="portrait"
+                        data-image="images/gallery/principal-portrait.jpg" data-caption="Professional Portrait">
+                        <span class="photo-placeholder portrait-placeholder-style">
+                            <span class="photo-placeholder-icon">✦</span>
+                            <span>Add Portrait Photo</span>
+                        </span>
+                        <span class="photo-card-caption">
+                            <span>01 / PORTRAIT</span>
+                            <strong>Professional Portrait</strong>
+                        </span>
+                    </button>
+
+                    <button class="photo-card" type="button" data-category="events"
+                        data-image="images/gallery/college-event.jpg" data-caption="Educational Events">
+                        <span class="photo-placeholder">
+                            <span class="photo-placeholder-icon">◇</span>
+                            <span>Add Event Photo</span>
+                        </span>
+                        <span class="photo-card-caption">
+                            <span>02 / EVENTS</span>
+                            <strong>Educational Events</strong>
+                        </span>
+                    </button>
+
+                    <button class="photo-card" type="button" data-category="awards"
+                        data-image="images/gallery/awards.jpg" data-caption="Recognition and Awards">
+                        <span class="photo-placeholder">
+                            <span class="photo-placeholder-icon">✧</span>
+                            <span>Add Award Photo</span>
+                        </span>
+                        <span class="photo-card-caption">
+                            <span>03 / RECOGNITION</span>
+                            <strong>Recognition & Awards</strong>
+                        </span>
+                    </button>
+
+                    <button class="photo-card" type="button" data-category="academic"
+                        data-image="images/gallery/lecture.jpg" data-caption="Academic Engagement">
+                        <span class="photo-placeholder">
+                            <span class="photo-placeholder-icon">❋</span>
+                            <span>Add Academic Photo</span>
+                        </span>
+                        <span class="photo-card-caption">
+                            <span>04 / ACADEMIC</span>
+                            <strong>Academic Engagement</strong>
+                        </span>
+                    </button>
+
+                    <button class="photo-card" type="button" data-category="events"
+                        data-image="images/gallery/conference.jpg" data-caption="Conferences and Seminars">
+                        <span class="photo-placeholder">
+                            <span class="photo-placeholder-icon">◇</span>
+                            <span>Add Conference Photo</span>
+                        </span>
+                        <span class="photo-card-caption">
+                            <span>05 / CONFERENCES</span>
+                            <strong>Conferences & Seminars</strong>
+                        </span>
+                    </button>
+
+                    <button class="photo-card" type="button" data-category="community"
+                        data-image="images/gallery/community.jpg" data-caption="Community Engagement">
+                        <span class="photo-placeholder">
+                            <span class="photo-placeholder-icon">✦</span>
+                            <span>Add Community Photo</span>
+                        </span>
+                        <span class="photo-card-caption">
+                            <span>06 / COMMUNITY</span>
+                            <strong>Community Engagement</strong>
+                        </span>
+                    </button>
+
+                </div>
+
+                <div class="gallery-empty-message" hidden>
+                    No photographs in this category yet.
+                </div>
+
+                <div class="gallery-note">
+                    <span class="eyebrow">Gallery Note</span>
+                    <h3>Every Photograph Tells a Story</h3>
+                    <p>
+                        Replace the sample placeholders with Principal-approved
+                        photographs. Add accurate captions and ensure permission
+                        before publishing photographs of other people.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Large image preview -->
+        <div class="gallery-lightbox" id="galleryLightbox" role="dialog" aria-modal="true"
+            aria-label="Photograph preview" hidden>
+
+            <button class="gallery-lightbox-close" type="button" aria-label="Close image preview">×</button>
+
+            <button class="gallery-lightbox-prev" type="button" aria-label="Previous photograph">‹</button>
+
+            <figure>
+                <img src="" alt="" id="lightboxImage">
+                <figcaption id="lightboxCaption"></figcaption>
+            </figure>
+
+            <button class="gallery-lightbox-next" type="button" aria-label="Next photograph">›</button>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <h3>The Educator's Legacy</h3>
+            <p>A personal portfolio celebrating educational leadership.</p>
+            <a class="ic-footer-link" href="https://dypcoeiincubationcentre.com/contact.html" target="_blank"
+                rel="noopener noreferrer">
+                Designed by DYPCOEI Incubation Centre ↗
+            </a>
+        </div>
+    </footer>
+
+    <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+</body>
+
+</html>

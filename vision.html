@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the vision and milestones of an educational leader.">
+    <title>Vision | The Educator's Legacy</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/vision.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body class="vision-page">
+
+    <!-- Common Navbar - Same as Other Pages -->
+    <header class="site-header">
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="education.html">Education</a>
+            <a href="journey.html">Journey</a>
+            <a href="achievements.html">Achievements</a>
+            <a href="vision.html" class="active">Vision</a>
+            <a href="initiatives.html">Initiatives</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="vision-intro">
+            <span class="vision-eyebrow">PURPOSE · PROGRESS · POSSIBILITY</span>
+            <h1>A Vision for <span>Tomorrow</span></h1>
+            <p>
+                Every meaningful change begins with a vision.
+                Explore the milestones that shape a brighter future for education.
+            </p>
+            <div class="intro-ornament"><span></span> ✦ <span></span></div>
+        </section>
+
+        <section class="roadmap-section" aria-labelledby="roadmap-heading">
+            <div class="roadmap-heading">
+                <span class="vision-eyebrow">THE ROAD AHEAD</span>
+                <h2 id="roadmap-heading">A Journey of <span>Purpose</span></h2>
+                <p>Select a milestone to explore its vision and purpose.</p>
+            </div>
+
+            <!-- Scrollable roadmap -->
+            <div class="roadmap-scroll" tabindex="0" aria-label="Scrollable vision milestones">
+                <div class="roadmap-track">
+
+                    <svg class="road-svg" viewBox="0 0 1100 350" preserveAspectRatio="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="roadGradient" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#c5a06b" />
+                                <stop offset="50%" stop-color="#9b6849" />
+                                <stop offset="100%" stop-color="#c5a06b" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Soft road shadow -->
+                        <path class="road-shadow" d="M -20 165 C 70 165, 70 235, 155 235
+                 S 255 115, 350 135
+                 S 445 260, 535 230
+                 S 635 115, 725 140
+                 S 825 245, 915 215
+                 S 1020 125, 1120 145" />
+
+                        <!-- Main winding road -->
+                        <path class="road-base" d="M -20 165 C 70 165, 70 235, 155 235
+                 S 255 115, 350 135
+                 S 445 260, 535 230
+                 S 635 115, 725 140
+                 S 825 245, 915 215
+                 S 1020 125, 1120 145" />
+
+                        <!-- Road centre line -->
+                        <path class="road-centerline" d="M -20 165 C 70 165, 70 235, 155 235
+                 S 255 115, 350 135
+                 S 445 260, 535 230
+                 S 635 115, 725 140
+                 S 825 245, 915 215
+                 S 1020 125, 1120 145" />
+                    </svg>
+
+                    <!-- Milestone 1 -->
+                    <button class="road-point point-one" type="button" data-milestone="early" aria-pressed="false"
+                        aria-controls="milestone-details">
+                        <span class="point-icon" aria-hidden="true">✧</span>
+                        <span class="point-dot"></span>
+                        <span class="point-label">EARLY LIFE<br>&amp; VISION</span>
+                        <span class="point-hint">Explore ↗</span>
+                    </button>
+
+                    <!-- Milestone 2 -->
+                    <button class="road-point point-two" type="button" data-milestone="learning" aria-pressed="false"
+                        aria-controls="milestone-details">
+                        <span class="point-icon" aria-hidden="true">▤</span>
+                        <span class="point-dot"></span>
+                        <span class="point-label">FORMATIVE YEARS<br>&amp; LEARNING</span>
+                        <span class="point-hint">Explore ↗</span>
+                    </button>
+
+                    <!-- Milestone 3 -->
+                    <button class="road-point point-three" type="button" data-milestone="leadership"
+                        aria-pressed="false" aria-controls="milestone-details">
+                        <span class="point-icon" aria-hidden="true">✦</span>
+                        <span class="point-dot"></span>
+                        <span class="point-label">LEADERSHIP<br>&amp; SERVICE</span>
+                        <span class="point-hint">Explore ↗</span>
+                    </button>
+
+                    <!-- Milestone 4 -->
+                    <button class="road-point point-four" type="button" data-milestone="global" aria-pressed="false"
+                        aria-controls="milestone-details">
+                        <span class="point-icon" aria-hidden="true">◎</span>
+                        <span class="point-dot"></span>
+                        <span class="point-label">GLOBAL<br>INITIATIVES</span>
+                        <span class="point-hint">Explore ↗</span>
+                    </button>
+
+                    <!-- Milestone 5 -->
+                    <button class="road-point point-five" type="button" data-milestone="legacy" aria-pressed="false"
+                        aria-controls="milestone-details">
+                        <span class="point-icon" aria-hidden="true">♧</span>
+                        <span class="point-dot"></span>
+                        <span class="point-label">LEGACY &amp;<br>TRANSFORMATION</span>
+                        <span class="point-hint">Explore ↗</span>
+                    </button>
+
+                    <div class="road-end" aria-hidden="true">✦</div>
+                </div>
+            </div>
+
+            <p class="roadmap-hint">
+                <span>✦</span> Click any milestone to reveal its details below
+            </p>
+
+            <!-- Milestone Details -->
+            <section class="milestone-details" id="milestone-details" aria-live="polite" aria-atomic="true"
+                tabindex="-1" hidden>
+
+                <div class="details-emblem" aria-hidden="true">✦</div>
+
+                <div class="details-copy">
+                    <span class="vision-eyebrow" id="detail-kicker">MILESTONE 01</span>
+                    <h3 id="detail-title">Early Life &amp; Vision</h3>
+                    <p id="detail-description"></p>
+
+                    <div class="details-focus">
+                        <span>CORE IDEA</span>
+                        <p id="detail-focus"></p>
+                    </div>
+                </div>
+
+                <button class="details-close" id="details-close" type="button"
+                    aria-label="Close milestone details">×</button>
+            </section>
+        </section>
+
+        <section class="vision-closing">
+            <span class="vision-eyebrow">THE FUTURE WE ENVISION</span>
+            <h2>Small Steps Today.<br><span>Lasting Impact Tomorrow.</span></h2>
+            <p>
+                A vision becomes meaningful when it inspires action,
+                supports learners and creates positive change.
+            </p>
+            <a class="vision-link" href="initiatives.html">
+                Discover Our Initiatives <span aria-hidden="true">→</span>
+            </a>
+        </section>
+    </main>
+
+    <footer class="vision-footer">
+        <p>Learning with purpose. Leading with integrity.</p>
+        <a href="https://dypcoeiincubationcentre.com/contact.html" target="_blank" rel="noopener noreferrer">
+            Designed by DYPCOEI Incubation Centre
+        </a>
+    </footer>
+
+    <script>
+        const milestoneData = {
+            early: {
+                kicker: "MILESTONE 01 · THE BEGINNING",
+                title: "Early Life & Vision",
+                description:
+                    "Add the approved details about the early influences, values and vision that shaped the educational journey.",
+                focus:
+                    "Values · Purpose · The first inspiration"
+            },
+
+            learning: {
+                kicker: "MILESTONE 02 · BUILDING FOUNDATIONS",
+                title: "Formative Years & Learning",
+                description:
+                    "Highlight important learning experiences, qualifications and ideas that helped shape the approach to education.",
+                focus:
+                    "Learning · Knowledge · Continuous growth"
+            },
+
+            leadership: {
+                kicker: "MILESTONE 03 · MAKING A DIFFERENCE",
+                title: "Leadership & Service",
+                description:
+                    "Describe the leadership philosophy, responsibilities and contributions that support students, educators and the school community.",
+                focus:
+                    "Leadership · Collaboration · Service"
+            },
+
+            global: {
+                kicker: "MILESTONE 04 · LOOKING BEYOND",
+                title: "Global Initiatives",
+                description:
+                    "Add relevant initiatives that encourage new ideas, digital learning, wider perspectives or meaningful educational partnerships.",
+                focus:
+                    "Innovation · Partnerships · Future readiness"
+            },
+
+            legacy: {
+                kicker: "MILESTONE 05 · LASTING IMPACT",
+                title: "Legacy & Transformation",
+                description:
+                    "Explain the long-term educational impact the vision aims to create and the positive changes it hopes to inspire.",
+                focus:
+                    "Lasting impact · Student success · Transformation"
+            }
+        };
+
+        const points = document.querySelectorAll(".road-point");
+        const details = document.getElementById("milestone-details");
+        const kicker = document.getElementById("detail-kicker");
+        const title = document.getElementById("detail-title");
+        const description = document.getElementById("detail-description");
+        const focus = document.getElementById("detail-focus");
+        const close = document.getElementById("details-close");
+
+        function openMilestone(key) {
+            const item = milestoneData[key];
+
+            if (!item) return;
+
+            kicker.textContent = item.kicker;
+            title.textContent = item.title;
+            description.textContent = item.description;
+            focus.textContent = item.focus;
+
+            details.hidden = false;
+            details.classList.remove("details-entering");
+
+            void details.offsetWidth;
+
+            details.classList.add("details-entering");
+
+            points.forEach((point) => {
+                const active = point.dataset.milestone === key;
+
+                point.classList.toggle("is-active", active);
+                point.setAttribute("aria-pressed", String(active));
+            });
+        }
+
+        points.forEach((point) => {
+            point.addEventListener("click", () => {
+                openMilestone(point.dataset.milestone);
+            });
+        });
+
+        close.addEventListener("click", () => {
+            details.hidden = true;
+            details.classList.remove("details-entering");
+
+            points.forEach((point) => {
+                point.classList.remove("is-active");
+                point.setAttribute("aria-pressed", "false");
+            });
+        });
+    </script>
+
+</body>
+
+</html>

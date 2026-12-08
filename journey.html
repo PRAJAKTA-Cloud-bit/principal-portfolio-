@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Journey | The Educator's Legacy</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+
+    <style>
+        /* ===== JOURNEY PAGE DESIGN ===== */
+
+        .journey-page {
+            --road-burgundy: #70283d;
+            --road-gold: #c99b53;
+            --road-cream: #fffaf4;
+            background: #fff8f0;
+            overflow: hidden;
+        }
+
+        .journey-intro {
+            text-align: center;
+            padding: 65px 20px 30px;
+        }
+
+        .journey-intro h1 {
+            max-width: 900px;
+            margin: 16px auto;
+            font-size: clamp(2.3rem, 5vw, 4.2rem);
+            line-height: 1.15;
+        }
+
+        .journey-intro h1 em {
+            color: var(--road-burgundy);
+        }
+
+        .journey-intro p {
+            color: #74666a;
+            line-height: 1.8;
+        }
+
+        .journey-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            color: var(--road-gold);
+            margin-top: 25px;
+        }
+
+        .journey-divider span {
+            width: 65px;
+            height: 1px;
+            background: var(--road-gold);
+        }
+
+        /* Road section */
+
+        .journey-section {
+            padding: 20px 0 90px;
+        }
+
+        .journey-container {
+            width: min(1120px, 92%);
+            margin: auto;
+        }
+
+        .road-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .road-heading .eyebrow {
+            color: #a17a40;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+        }
+
+        .road-heading h2 {
+            color: var(--road-burgundy);
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            margin: 12px 0;
+        }
+
+        .road-heading p {
+            color: #786c6d;
+        }
+
+        /* SVG road */
+
+        .road-canvas {
+            position: relative;
+            width: 100%;
+            height: 970px;
+            isolation: isolate;
+        }
+
+        .road-svg {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        /* Milestone cards */
+
+        .road-point {
+            position: absolute;
+            width: min(310px, 43%);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            animation: pointFloat 5s ease-in-out infinite;
+        }
+
+        .point-one {
+            left: 1%;
+            top: 775px;
+        }
+
+        .point-two {
+            right: 1%;
+            top: 535px;
+            animation-delay: 0.7s;
+        }
+
+        .point-three {
+            left: 1%;
+            top: 290px;
+            animation-delay: 1.4s;
+        }
+
+        .point-four {
+            right: 1%;
+            top: 45px;
+            animation-delay: 2.1s;
+        }
+
+        .point-marker {
+            flex: 0 0 46px;
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: white;
+            background: var(--road-burgundy);
+            border: 3px solid #e3bf7f;
+            box-shadow: 0 5px 18px #70283d25;
+            font-size: 1.15rem;
+            transition: transform 0.3s ease;
+        }
+
+        .road-point:hover .point-marker {
+            transform: scale(1.12) rotate(-8deg);
+        }
+
+        .point-card {
+            flex: 1;
+            padding: 19px;
+            background: rgba(255, 253, 249, 0.97);
+            border: 1px solid #e6d4bf;
+            border-radius: 14px;
+            box-shadow: 0 12px 30px #59302b12;
+            transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .point-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 35px #59302b20;
+        }
+
+        .point-number {
+            display: block;
+            color: #a27a3f;
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .point-card h3 {
+            color: var(--road-burgundy);
+            font-size: 1.3rem;
+            line-height: 1.3;
+            margin: 0 0 9px;
+        }
+
+        .point-card p {
+            color: #71676a;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin: 0 0 13px;
+        }
+
+        .point-year {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 30px;
+            background: #f5e8d6;
+            color: var(--road-burgundy);
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        /* Professional approach inside each point */
+
+        .point-approach {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #eadac8;
+            color: var(--road-burgundy);
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+
+        .approach-symbol {
+            width: 29px;
+            height: 29px;
+            flex: 0 0 29px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--road-burgundy);
+            color: white;
+        }
+
+        /* End of road */
+
+        .road-finish {
+            position: absolute;
+            right: 2%;
+            bottom: 0;
+            padding: 12px 17px;
+            border-radius: 30px;
+            color: white;
+            background: var(--road-burgundy);
+            border: 2px solid var(--road-gold);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Animations */
+
+        @keyframes pointFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        /* Tablet */
+
+        @media (max-width: 760px) {
+            .journey-intro {
+                padding-top: 45px;
+            }
+
+            .journey-section {
+                padding-bottom: 55px;
+            }
+
+            .road-canvas {
+                height: auto;
+                display: flex;
+                flex-direction: column;
+                gap: 22px;
+                padding: 15px 0 25px 13px;
+            }
+
+            .road-svg {
+                width: 75px;
+                height: 100%;
+                right: auto;
+                left: 0;
+                top: 0;
+            }
+
+            .road-point,
+            .point-one,
+            .point-two,
+            .point-three,
+            .point-four {
+                position: relative;
+                inset: auto;
+                width: 100%;
+                max-width: 520px;
+                margin-left: 0;
+                padding-left: 45px;
+                animation: none;
+            }
+
+            .point-marker {
+                position: absolute;
+                left: 0;
+                top: 15px;
+                width: 38px;
+                height: 38px;
+            }
+
+            .point-card {
+                width: 100%;
+                padding: 17px;
+            }
+
+            .road-finish {
+                position: relative;
+                align-self: flex-start;
+                margin-left: 45px;
+                right: auto;
+                bottom: auto;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .journey-container {
+                width: 94%;
+            }
+
+            .point-card h3 {
+                font-size: 1.15rem;
+            }
+
+            .point-card p {
+                font-size: 0.85rem;
+            }
+
+            .point-number {
+                font-size: 0.6rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .road-point {
+                animation: none;
+            }
+
+            .point-card,
+            .point-marker {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header class="site-header">
+        <div class="container nav-wrap">
+
+            <a class="brand" href="index.html">
+                <span class="brand-mark">EL</span>
+                <span>
+                    <span class="brand-name">The Educator's Legacy</span>
+                    <span class="brand-sub">Personal Portfolio</span>
+                </span>
+            </a>
+
+            <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="education.html">Education</a>
+                <a href="journey.html">Journey</a>
+                <a href="achievements.html">Achievements</a>
+                <a href="vision.html">Vision</a>
+                <a href="initiatives.html">Initiatives</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="journey-page">
+
+        <!-- Page heading -->
+
+        <section class="journey-intro">
+            <span class="eyebrow">A Journey of Purpose</span>
+
+            <h1>
+                Every chapter adds a new
+                <em>milestone.</em>
+            </h1>
+
+            <p>
+                A professional journey shaped by learning,
+                leadership and a commitment to education.
+            </p>
+
+            <div class="journey-divider">
+                <span></span> ◆ <span></span>
+            </div>
+        </section>
+
+        <!-- Road journey -->
+
+        <section class="journey-section">
+            <div class="journey-container">
+
+                <div class="road-heading">
+                    <span class="eyebrow">The Road So Far</span>
+                    <h2>One Journey. Many Milestones.</h2>
+                    <p>Every step brings a new lesson and a new possibility.</p>
+                </div>
+
+                <div class="road-canvas">
+
+                    <!-- Winding road -->
+
+                    <svg class="road-svg" viewBox="0 0 800 970" preserveAspectRatio="none" aria-hidden="true">
+
+                        <defs>
+                            <linearGradient id="roadGold" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#dfbd7d" />
+                                <stop offset="100%" stop-color="#b88943" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Outer gold road border -->
+                        <path d="M 120 950
+                 C 120 850, 560 875, 570 745
+                 C 585 625, 210 690, 205 555
+                 C 200 425, 620 480, 625 350
+                 C 630 220, 280 265, 300 145
+                 C 310 85, 480 70, 560 25" fill="none" stroke="url(#roadGold)" stroke-width="94"
+                            stroke-linecap="round" />
+
+                        <!-- Burgundy road surface -->
+                        <path d="M 120 950
+                 C 120 850, 560 875, 570 745
+                 C 585 625, 210 690, 205 555
+                 C 200 425, 620 480, 625 350
+                 C 630 220, 280 265, 300 145
+                 C 310 85, 480 70, 560 25" fill="none" stroke="#70283d" stroke-width="84" stroke-linecap="round" />
+
+                        <!-- Road centre markings -->
+                        <path d="M 120 950
+                 C 120 850, 560 875, 570 745
+                 C 585 625, 210 690, 205 555
+                 C 200 425, 620 480, 625 350
+                 C 630 220, 280 265, 300 145
+                 C 310 85, 480 70, 560 25" fill="none" stroke="#f8e8cb" stroke-width="3" stroke-dasharray="18 19"
+                            stroke-linecap="round" />
+
+                    </svg>
+
+                    <!-- POINT 01 -->
+
+                    <article class="road-point point-one">
+
+                        <span class="point-marker">✦</span>
+
+                        <div class="point-card">
+                            <span class="point-number">
+                                01 · THE BEGINNING
+                            </span>
+
+                            <h3>Education</h3>
+
+                            <p>
+                                Building a strong foundation through
+                                knowledge, curiosity and lifelong learning.
+                            </p>
+
+                            <span class="point-year">[Year – Year]</span>
+
+                            <div class="point-approach">
+                                <span class="approach-symbol">✦</span>
+                                <span>Learn — Keep Growing</span>
+                            </div>
+                        </div>
+
+                    </article>
+
+                    <!-- POINT 02 -->
+
+                    <article class="road-point point-two">
+
+                        <span class="point-marker">▣</span>
+
+                        <div class="point-card">
+                            <span class="point-number">
+                                02 · PROFESSIONAL GROWTH
+                            </span>
+
+                            <h3>Professional Role</h3>
+
+                            <p>
+                                Growing through teaching, teamwork
+                                and meaningful professional experiences.
+                            </p>
+
+                            <span class="point-year">[Year – Year]</span>
+
+                            <div class="point-approach">
+                                <span class="approach-symbol">↔</span>
+                                <span>Collaborate — Grow Together</span>
+                            </div>
+                        </div>
+
+                    </article>
+
+                    <!-- POINT 03 -->
+
+                    <article class="road-point point-three">
+
+                        <span class="point-marker">♟</span>
+
+                        <div class="point-card">
+                            <span class="point-number">
+                                03 · LEADERSHIP
+                            </span>
+
+                            <h3>Leadership Role</h3>
+
+                            <p>
+                                Encouraging new ideas, supporting
+                                improvement and creating positive change.
+                            </p>
+
+                            <span class="point-year">[Year – Year]</span>
+
+                            <div class="point-approach">
+                                <span class="approach-symbol">✧</span>
+                                <span>Innovate — Create Impact</span>
+                            </div>
+                        </div>
+
+                    </article>
+
+                    <!-- POINT 04 -->
+
+                    <article class="road-point point-four">
+
+                        <span class="point-marker">★</span>
+
+                        <div class="point-card">
+                            <span class="point-number">
+                                04 · TODAY
+                            </span>
+
+                            <h3>Current Role</h3>
+
+                            <p>
+                                Leading with purpose, guiding learners
+                                and inspiring the next generation.
+                            </p>
+
+                            <span class="point-year">[Year – Present]</span>
+
+                            <div class="point-approach">
+                                <span class="approach-symbol">★</span>
+                                <span>Inspire — Lead with Purpose</span>
+                            </div>
+                        </div>
+
+                    </article>
+
+                    <div class="road-finish">
+                        THE JOURNEY CONTINUES ↗
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer class="site-footer">
+        <div class="container">
+            <h3>The Educator's Legacy</h3>
+
+            <p>
+                A personal portfolio celebrating educational leadership.
+            </p>
+
+            <a class="ic-footer-link" href="https://dypcoeiincubationcentre.com/contact.html" target="_blank"
+                rel="noopener noreferrer">
+                Designed by DYPCOEI Incubation Centre ↗
+            </a>
+        </div>
+    </footer>
+
+    <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
+
+</body>
+
+</html>

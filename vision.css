@@ -1,0 +1,836 @@
+/* ==========================================
+   THE EDUCATOR'S LEGACY — VISION PAGE
+   Winding Roadmap Design
+========================================== */
+
+.vision-page {
+    --cream: #f8f3eb;
+    --ivory: #fffdf8;
+    --gold: #bd965b;
+    --gold-light: #e0c9a4;
+    --brown: #936548;
+    --brown-dark: #704b37;
+    --burgundy: #713b43;
+    --text: #51463d;
+    --muted: #82766b;
+
+    margin: 0;
+    color: var(--text);
+    background: var(--cream);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+}
+
+.vision-page *,
+.vision-page *::before,
+.vision-page *::after {
+    box-sizing: border-box;
+}
+
+/* HEADER */
+
+.vision-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px 6%;
+    background: var(--ivory);
+    border-bottom: 1px solid #ece1d2;
+}
+
+.vision-brand {
+    color: var(--burgundy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.vision-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 17px;
+}
+
+/* ALL NAVIGATION LINKS BLACK */
+
+.vision-page .vision-nav a,
+.vision-page .vision-nav a:link,
+.vision-page .vision-nav a:visited,
+.vision-page .vision-nav a:hover,
+.vision-page .vision-nav a:focus,
+.vision-page .vision-nav a.active {
+    position: relative;
+    color: #000000;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.vision-page .vision-nav a:hover {
+    opacity: 0.65;
+}
+
+.vision-nav a::after {
+    position: absolute;
+    right: 0;
+    bottom: -5px;
+    left: 0;
+    height: 2px;
+    content: "";
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.vision-nav a:hover::after,
+.vision-nav a.active::after {
+    transform: scaleX(1);
+}
+
+/* INTRO */
+
+.vision-intro {
+    position: relative;
+    overflow: hidden;
+    padding: 65px 20px 55px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 20% 20%, #f0e3d3, transparent 45%),
+        radial-gradient(ellipse at 80% 80%, #eee0d0, transparent 42%),
+        var(--ivory);
+}
+
+.vision-eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.vision-intro h1 {
+    margin: 12px 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.vision-intro h1 span {
+    color: var(--burgundy);
+    font-style: italic;
+}
+
+.vision-intro>p {
+    max-width: 600px;
+    margin: 14px auto;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.intro-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 22px;
+    color: var(--gold);
+}
+
+.intro-ornament span {
+    width: 38px;
+    height: 1px;
+    background: var(--gold-light);
+}
+
+/* ROADMAP SECTION */
+
+.roadmap-section {
+    padding: 68px 0 85px;
+}
+
+.roadmap-heading {
+    padding: 0 20px;
+    text-align: center;
+}
+
+.roadmap-heading h2 {
+    margin: 10px 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.roadmap-heading h2 span {
+    color: var(--burgundy);
+}
+
+.roadmap-heading>p {
+    margin: 12px auto;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* HORIZONTAL SCROLLABLE ROAD */
+
+.roadmap-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 0 16px;
+    scrollbar-color: var(--gold-light) transparent;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+}
+
+.roadmap-scroll:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.roadmap-track {
+    position: relative;
+    width: 100%;
+    min-width: 850px;
+    max-width: 1250px;
+    height: 390px;
+    margin: 0 auto;
+}
+
+/* SVG ROAD */
+
+.road-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 350px;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.road-shadow {
+    fill: none;
+    stroke: #d8c4a8;
+    stroke-width: 88;
+    stroke-linecap: butt;
+    opacity: 0.35;
+}
+
+.road-base {
+    fill: none;
+    stroke: url(#roadGradient);
+    stroke-width: 74;
+    stroke-linecap: butt;
+    stroke-linejoin: round;
+    stroke-dasharray: 1200;
+    stroke-dashoffset: 1200;
+    animation: roadDraw 2s ease forwards;
+}
+
+.road-centerline {
+    fill: none;
+    stroke: rgba(255, 249, 238, 0.68);
+    stroke-width: 1.5;
+    stroke-dasharray: 7 8;
+    animation: roadDraw 2.4s ease forwards;
+}
+
+.road-end {
+    position: absolute;
+    top: 113px;
+    right: 1%;
+    color: #a47b48;
+    font-size: 30px;
+    animation: starFloat 3s ease-in-out infinite;
+}
+
+/* ROAD MILESTONES */
+
+.road-point {
+    position: absolute;
+    z-index: 2;
+    width: 165px;
+    min-height: 125px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 8px;
+    color: var(--text);
+    background: transparent;
+    border: 0;
+    font-family: inherit;
+    text-align: center;
+    cursor: pointer;
+    transform: translateX(-50%);
+    transition: transform 0.35s ease;
+}
+
+.point-one {
+    top: 8px;
+    left: 15%;
+}
+
+.point-two {
+    top: 188px;
+    left: 34%;
+}
+
+.point-three {
+    top: 8px;
+    left: 53%;
+}
+
+.point-four {
+    top: 188px;
+    left: 72%;
+}
+
+.point-five {
+    top: 8px;
+    left: 89%;
+}
+
+/* CIRCULAR ICONS */
+
+.point-icon {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    color: var(--brown-dark);
+    background: var(--ivory);
+    border: 3px solid var(--gold-light);
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(106, 77, 48, 0.08);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 26px;
+    transition:
+        color 0.35s ease,
+        background 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        transform 0.35s ease;
+}
+
+.point-dot {
+    position: absolute;
+    top: 63px;
+    left: 50%;
+    width: 15px;
+    height: 15px;
+    background: var(--ivory);
+    border: 4px solid var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px rgba(255, 253, 248, 0.5);
+    transform: translateX(-50%);
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.point-label {
+    display: block;
+    margin-top: 25px;
+    color: #65564a;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.4px;
+    transition: color 0.3s ease;
+}
+
+.point-hint {
+    display: block;
+    margin-top: 5px;
+    color: var(--brown);
+    font-size: 10px;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* HOVER AND ACTIVE EFFECTS */
+
+.road-point:hover,
+.road-point:focus-visible,
+.road-point.is-active {
+    transform: translateX(-50%) translateY(-4px);
+}
+
+.road-point:hover .point-icon,
+.road-point:focus-visible .point-icon,
+.road-point.is-active .point-icon {
+    color: var(--ivory);
+    background: var(--brown);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 6px rgba(189, 150, 91, 0.13);
+    transform: scale(1.07);
+}
+
+.road-point:hover .point-dot,
+.road-point:focus-visible .point-dot,
+.road-point.is-active .point-dot {
+    background: var(--gold);
+    box-shadow: 0 0 0 7px rgba(189, 150, 91, 0.18);
+}
+
+.road-point:hover .point-label,
+.road-point.is-active .point-label {
+    color: var(--burgundy);
+}
+
+.road-point:hover .point-hint,
+.road-point:focus-visible .point-hint,
+.road-point.is-active .point-hint {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.road-point:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+    border-radius: 8px;
+}
+
+/* INSTRUCTIONS BELOW ROAD */
+
+.roadmap-hint {
+    margin: 0 auto;
+    padding: 0 20px;
+    color: #948477;
+    font-size: 11px;
+    text-align: center;
+}
+
+.roadmap-hint span {
+    color: var(--gold);
+}
+
+/* CLICKABLE MILESTONE DETAILS */
+
+.milestone-details[hidden] {
+    display: none !important;
+}
+
+.milestone-details {
+    position: relative;
+    max-width: 800px;
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+    margin: 35px auto 0;
+    padding: 32px 35px;
+    background: var(--ivory);
+    border: 1px solid #e7d8c2;
+    border-radius: 5px;
+    box-shadow: 0 12px 35px rgba(93, 66, 43, 0.07);
+}
+
+.milestone-details.details-entering {
+    animation: detailsReveal 0.5s ease both;
+}
+
+.details-emblem {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    background: #f6ecde;
+    border: 1px solid var(--gold-light);
+    border-radius: 50%;
+    font-size: 28px;
+}
+
+.details-copy {
+    min-width: 0;
+    padding-right: 18px;
+}
+
+.details-copy h3 {
+    margin: 8px 0 10px;
+    color: var(--burgundy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.details-copy>p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.details-focus {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid #eee3d5;
+}
+
+.details-focus>span {
+    color: var(--gold);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.details-focus p {
+    margin: 5px 0 0;
+    color: #66564b;
+    font-size: 12px;
+}
+
+.details-close {
+    position: absolute;
+    top: 12px;
+    right: 13px;
+    width: 32px;
+    height: 32px;
+    color: var(--muted);
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    font-size: 25px;
+    cursor: pointer;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+.details-close:hover {
+    color: var(--burgundy);
+    background: var(--cream);
+}
+
+/* CLOSING SECTION */
+
+.vision-closing {
+    padding: 70px 22px;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 0%, #ead8bf, transparent 60%),
+        #f1e5d9;
+}
+
+.vision-closing h2 {
+    margin: 12px 0;
+    color: var(--text);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 4vw, 47px);
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.vision-closing h2 span {
+    color: var(--burgundy);
+    font-style: italic;
+}
+
+.vision-closing>p {
+    max-width: 580px;
+    margin: 15px auto 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.vision-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    color: var(--burgundy);
+    background: var(--ivory);
+    border: 1px solid var(--gold-light);
+    text-decoration: none;
+    font-size: 12px;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.vision-link:hover {
+    color: white;
+    background: var(--burgundy);
+    transform: translateY(-3px);
+}
+
+/* FOOTER */
+
+.vision-footer {
+    padding: 27px 20px;
+    background: var(--ivory);
+    border-top: 1px solid #ece1d2;
+    text-align: center;
+}
+
+.vision-footer p {
+    margin: 0 0 7px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.vision-footer a {
+    color: var(--burgundy);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.vision-footer a:hover {
+    color: var(--gold);
+    text-decoration: underline;
+}
+
+/* ANIMATIONS */
+
+@keyframes roadDraw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes detailsReveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes starFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 760px) {
+    .vision-header {
+        justify-content: center;
+    }
+
+    .vision-nav {
+        justify-content: center;
+        gap: 12px 15px;
+    }
+
+    .roadmap-track {
+        min-width: 850px;
+    }
+
+    .milestone-details {
+        margin-right: 22px;
+        margin-left: 22px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 520px) {
+    .vision-brand {
+        font-size: 19px;
+    }
+
+    .vision-nav {
+        gap: 10px 13px;
+    }
+
+    .vision-page .vision-nav a,
+    .vision-page .vision-nav a:link,
+    .vision-page .vision-nav a:visited,
+    .vision-page .vision-nav a:hover,
+    .vision-page .vision-nav a:focus,
+    .vision-page .vision-nav a.active {
+        font-size: 11px;
+        color: #000000;
+    }
+
+    .vision-intro {
+        padding: 50px 20px 42px;
+    }
+
+    .vision-intro h1 {
+        font-size: 36px;
+    }
+
+    .vision-intro>p {
+        font-size: 13px;
+    }
+
+    .roadmap-section {
+        padding: 48px 0 60px;
+    }
+
+    .roadmap-heading {
+        padding: 0 18px;
+    }
+
+    .roadmap-heading h2 {
+        font-size: 30px;
+    }
+
+    .roadmap-heading>p {
+        font-size: 12px;
+    }
+
+    /* Keep road horizontal; swipe to view all points */
+
+    .roadmap-track {
+        width: 1000px;
+        min-width: 1000px;
+        height: 390px;
+    }
+
+    .road-svg {
+        height: 350px;
+    }
+
+    .roadmap-hint {
+        max-width: 320px;
+        line-height: 1.8;
+    }
+
+    .milestone-details {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin: 26px 16px 0;
+        padding: 25px 20px;
+    }
+
+    .details-emblem {
+        width: 49px;
+        height: 49px;
+        font-size: 23px;
+    }
+
+    .details-copy {
+        padding-right: 0;
+    }
+
+    .details-copy h3 {
+        font-size: 24px;
+    }
+
+    .details-copy>p {
+        font-size: 12px;
+    }
+
+    .vision-closing {
+        padding: 55px 20px;
+    }
+
+    .vision-closing h2 {
+        font-size: 32px;
+    }
+
+    .vision-closing>p {
+        font-size: 12px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vision-page *,
+    .vision-page *::before,
+    .vision-page *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Vision Page Navbar Fix */
+
+.vision-page .site-header {
+    width: 100%;
+    min-height: 76px;
+    background: #fffaf4;
+    border-bottom: 1px solid #e8ded2;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 5%;
+    box-sizing: border-box;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.vision-page .main-nav {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 26px;
+    flex-wrap: wrap;
+    padding: 18px 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.vision-page .main-nav a {
+    color: #171411;
+    text-decoration: none;
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.vision-page .main-nav a:hover,
+.vision-page .main-nav a.active {
+    color: #8c6d3f;
+    border-bottom-color: #b99a60;
+}
+
+@media (max-width: 900px) {
+    .vision-page .site-header {
+        padding: 0 20px;
+    }
+
+    .vision-page .main-nav {
+        justify-content: center;
+        gap: 12px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .vision-page .main-nav {
+        gap: 10px 14px;
+    }
+
+    .vision-page .main-nav a {
+        font-size: 14px;
+    }
+}

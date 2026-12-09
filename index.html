@@ -1,20 +1,17 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <meta name="description" content="A personal portfolio for an educational leader">
+    <meta name="description"
+        content="A professional portfolio showcasing an educational leader's profile, journey, achievements and vision.">
 
     <title>Home | The Educator's Legacy</title>
 
-    <!-- Connect CSS design file -->
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Connect JavaScript file -->
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 
 <body>
@@ -33,7 +30,7 @@
 
             <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
 
-            <nav class="nav-links">
+            <nav class="nav-links" aria-label="Main navigation">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>
                 <a href="education.html">Education</a>
@@ -56,6 +53,7 @@
             <div class="container hero-grid">
 
                 <div class="hero-copy">
+
                     <span class="eyebrow">
                         An Educator. A Mentor. A Leader.
                     </span>
@@ -71,6 +69,7 @@
                     </p>
 
                     <div class="hero-actions">
+
                         <a class="btn btn-primary" href="journey.html">
                             Explore My Journey ↗
                         </a>
@@ -78,17 +77,32 @@
                         <a class="btn btn-outline" href="vision.html">
                             Discover My Vision
                         </a>
+
                     </div>
                 </div>
 
-                <!-- Portrait Placeholder -->
+                <!-- Principal Dummy Portrait -->
                 <div class="portrait-stage">
+
                     <div class="portrait-placeholder">
-                        <span class="portrait-initials">YOUR PORTRAIT</span>
-                        <span class="portrait-caption">
-                            Principal · Education Leader
-                        </span>
+
+                        <img class="principal-demo-photo" src="./images/principal-demo.jpg"
+                            alt="Demo portrait of a principal" onerror="
+                                if (!this.dataset.fallback) {
+                                    this.dataset.fallback = '1';
+                                    this.src = './images/principal-demo.jpg.webp';
+                                } else if (this.dataset.fallback === '1') {
+                                    this.dataset.fallback = '2';
+                                    this.src = './images/principal-demo.webp';
+                                } else {
+                                    this.style.display = 'none';
+                                    this.nextElementSibling.textContent = 'Add principal-demo.jpg to the images folder';
+                                }
+                            ">
+
+
                     </div>
+
                 </div>
 
             </div>
@@ -164,6 +178,7 @@
                         "The true measure of education is how we help
                         others grow."
                     </blockquote>
+
                     <cite>Portfolio concept statement</cite>
                 </div>
 
@@ -200,15 +215,16 @@
 
     </main>
 
-
+    <!-- Common Website Footer -->
     <footer class="site-footer">
+
         <p>Learning with purpose. Leading with integrity.</p>
 
         <a href="https://dypcoeiincubationcentre.com/contact.html" target="_blank" rel="noopener noreferrer">
             Designed by DYPCOEI Incubation Centre
         </a>
-    </footer>
 
+    </footer>
 
 </body>
 
